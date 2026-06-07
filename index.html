@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather </title>
+    <style>
+        body{
+            font-family: arial;
+            max-width: 400px;
+            margin: 50px;
+            text-align: center;
+        }
+        input{
+            padding: 10px;
+            width: 70%;
+        }
+        button{
+            padding: 10px;
+            background-color: aqua;
+            color: black;
+            border: none;
+
+        }
+        .weather{
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Weather</h1>
+    <input type="text" id="city" placeholder="enter city">
+    <button onclick="getWeather()">Get Weather</button>
+    <div id="weather"></div>
+
+    <script>
+        const API_KEY='YOUR_API_KEY_HERE'
+        async function getWeather(){
+            const city=document.getElementById('city').value
+            if(!city) return
+            try{
+                const res=await fetch('https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric')
+                const data=await res.json()
+                if(data.cod !==200){throw new Error(data.message)
+                var getWeather=document.getElementById('weather').innerHTML='<h2>${data.name}</h2><p>Temp:${data.main.temp}C</p><p>Feels:${data.main.feels_like}C</p><p>${data.weather[0].description}Ce</p> '}catch(err){ var weather=document.getElementById('weather').innerHTML='Error:${err.message}'
+                }
+
+            }
+        }
+    </script>
+    
+</body>
+</html>
